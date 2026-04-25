@@ -1,17 +1,13 @@
 import type { DocumentHead } from "@qwik.dev/router";
-import { component$ } from "@qwik.dev/core";
+import { component$, useAsync$ } from "@qwik.dev/core";
 
 export default component$(() => {
-  return (
-    <>
-      <h1>Hi 👋</h1>
-      <div>
-        Can't wait to see what you build with qwik!
-        <br />
-        Happy coding.
-      </div>
-    </>
+  const color = useAsync$<string>(
+    () => new Promise((resolve) => setTimeout(() => resolve("red"), 1000)),
   );
+  // Logging the color's value causes the component to be rendered in red
+  // console.log(color.value);
+  return <div style={{ color: color.value }}>I should be red</div>;
 });
 
 export const head: DocumentHead = {
